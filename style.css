@@ -1,0 +1,1068 @@
+/* ========================================= */
+/* MOVIE NIGHT v3 */
+/* PART 1 */
+/* ========================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:"Poppins",sans-serif;
+
+background:
+radial-gradient(circle at top,
+#7b1026 0%,
+#4a0b18 45%,
+#22040c 100%);
+
+color:#fff;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+}
+
+/* Floating background */
+
+#background{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+z-index:-1;
+
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.06),transparent 25%),
+radial-gradient(circle at 80% 30%,rgba(255,255,255,.04),transparent 20%),
+radial-gradient(circle at 60% 80%,rgba(255,255,255,.05),transparent 22%);
+
+}
+
+/* ========================= */
+
+.page{
+
+display:none;
+
+min-height:100vh;
+
+padding:30px;
+
+justify-content:center;
+
+align-items:center;
+
+animation:fade .45s ease;
+
+}
+
+.page.active{
+
+display:flex;
+
+}
+
+/* ========================= */
+
+.card{
+
+width:min(92%,650px);
+
+padding:45px;
+
+border-radius:28px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.12);
+
+box-shadow:
+
+0 15px 40px rgba(0,0,0,.35);
+
+text-align:center;
+
+}
+
+/* ========================= */
+
+.loading-card{
+
+width:min(90%,550px);
+
+text-align:center;
+
+}
+
+.popcorn{
+
+font-size:70px;
+
+animation:bounce 1.5s infinite;
+
+margin-bottom:20px;
+
+}
+
+.loading-card h1{
+
+font-size:2rem;
+
+font-weight:600;
+
+margin-bottom:20px;
+
+}
+
+.loading-small{
+
+opacity:.8;
+
+margin-top:18px;
+
+}
+
+/* ========================= */
+
+.progress-container{
+
+width:100%;
+
+height:14px;
+
+border-radius:999px;
+
+overflow:hidden;
+
+background:rgba(255,255,255,.15);
+
+margin-top:25px;
+
+}
+
+#loading-bar,
+#booking-bar,
+#ticketPrintBar{
+
+width:0%;
+height:100%;
+background:linear-gradient(
+90deg,
+#ffd86b,
+#ffb100);
+
+border-radius:999px;
+
+}
+
+}
+
+/* ========================= */
+
+.eyebrow{
+
+letter-spacing:5px;
+
+font-size:.8rem;
+
+color:#ffd86b;
+
+margin-bottom:18px;
+
+}
+
+.card h1{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:3rem;
+
+margin-bottom:15px;
+
+}
+
+.intro{
+
+line-height:1.8;
+
+opacity:.95;
+
+margin-bottom:28px;
+
+}
+
+.question{
+
+font-size:1.4rem;
+
+font-weight:600;
+
+margin-bottom:35px;
+
+line-height:1.5;
+
+}
+
+.runtime{
+
+margin-top:28px;
+
+font-size:.8rem;
+
+opacity:.55;
+
+}
+
+/* ========================= */
+
+.button-group{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+button{
+
+font-family:inherit;
+
+font-size:1rem;
+
+cursor:pointer;
+
+border:none;
+
+border-radius:16px;
+
+padding:16px 22px;
+
+transition:.3s;
+
+}
+
+#yesBtn{
+
+background:#ffd86b;
+
+color:#40110f;
+
+font-weight:600;
+
+}
+
+#yesBtn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 28px rgba(255,216,107,.35);
+
+}
+
+#noBtn{
+
+background:rgba(255,255,255,.08);
+
+color:white;
+
+border:1px solid rgba(255,255,255,.15);
+
+position:relative;
+
+}
+
+/* ========================= */
+
+.subtitle{
+
+opacity:.75;
+
+margin-bottom:28px;
+
+}
+
+/* ========================= */
+
+.movie-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+margin:30px 0;
+
+}
+
+.movie-card{
+
+padding:22px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.05);
+
+border:2px solid transparent;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.movie-card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.movie-card.selected{
+
+border-color:#ffd86b;
+
+background:rgba(255,216,107,.12);
+
+}
+
+.movie-card:active{
+
+transform:scale(.97);
+
+}
+
+.movie-icon{
+
+font-size:50px;
+
+margin-bottom:12px;
+
+}
+
+.recommend{
+
+color:#ffd86b;
+
+font-size:.85rem;
+
+margin-top:8px;
+
+}
+
+.warning{
+
+margin-top:8px;
+
+font-size:.8rem;
+
+opacity:.6;
+
+font-style:italic;
+
+}
+/* ========================================= */
+/* MOVIE NIGHT v3 */
+/* PART 2 */
+/* ========================================= */
+
+/* ========================= */
+/* DATE PICKER */
+/* ========================= */
+
+input[type="date"]{
+
+width:100%;
+
+padding:18px;
+
+margin:25px 0;
+
+border:none;
+
+border-radius:16px;
+
+font-size:1rem;
+
+font-family:inherit;
+
+background:rgba(255,255,255,.08);
+
+color:white;
+
+outline:none;
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator{
+
+filter:invert(1);
+
+cursor:pointer;
+
+}
+
+/* ========================= */
+/* TIME BUTTONS */
+/* ========================= */
+
+.time-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+margin:30px 0;
+
+}
+
+.timeBtn{
+
+background:rgba(255,255,255,.08);
+
+color:white;
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+.timeBtn:hover{
+
+transform:translateY(-4px);
+
+}
+
+.timeBtn.selected{
+
+background:#ffd86b;
+
+color:#3c0d0d;
+
+font-weight:600;
+
+}
+
+/* ========================= */
+/* SNACKS */
+/* ========================= */
+
+.snack-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:16px;
+
+margin:30px 0;
+
+}
+
+.snackBtn{
+
+background:rgba(255,255,255,.08);
+
+color:white;
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+.snackBtn:hover{
+
+transform:scale(1.03);
+
+}
+
+.snackBtn.selected{
+
+background:#ffd86b;
+
+color:#3d1111;
+
+font-weight:600;
+
+}
+
+.nextBtn,
+#ticketBtn,
+#endingBtn{
+
+margin-top:25px;
+
+width:100%;
+
+background:#ffd86b;
+
+color:#3d1111;
+
+font-weight:600;
+
+}
+
+.nextBtn:hover,
+#ticketBtn:hover,
+#endingBtn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 10px 24px rgba(255,216,107,.35);
+
+}
+
+/* ========================= */
+/* CINEMA TICKET */
+/* ========================= */
+
+.ticket{
+
+position:relative;
+
+width:min(92%,520px);
+
+background:#fff9f0;
+
+color:#3a2323;
+
+border-radius:26px;
+
+padding:35px;
+
+box-shadow:
+
+0 18px 45px rgba(0,0,0,.35);
+
+overflow:hidden;
+
+animation:ticketPop .5s ease;
+
+transition:
+opacity .6s ease,
+transform .6s ease;
+
+}
+
+/* ticket cut-outs */
+
+.ticket::before{
+
+content:"";
+
+position:absolute;
+
+left:-18px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+width:36px;
+
+height:36px;
+
+background:#4a0b18;
+
+border-radius:50%;
+
+}
+
+.ticket::after{
+
+content:"";
+
+position:absolute;
+
+right:-18px;
+
+top:50%;
+
+transform:translateY(-50%);
+
+width:36px;
+
+height:36px;
+
+background:#4a0b18;
+
+border-radius:50%;
+
+}
+
+.ticket-header{
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+.ticket-header h2{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:2.2rem;
+
+}
+
+.ticket-header p{
+
+letter-spacing:4px;
+
+font-size:.75rem;
+
+opacity:.7;
+
+margin-top:6px;
+
+}
+
+.ticket-divider{
+
+height:2px;
+
+margin:22px 0;
+
+background:repeating-linear-gradient(
+90deg,
+#d5c2a4 0 10px,
+transparent 10px 18px);
+
+}
+
+.ticket-info p{
+
+display:grid;
+grid-template-columns:100px 1fr;
+gap:15px;
+
+}
+
+margin:12px 0;
+
+font-size:1rem;
+
+}
+
+.ticket-seats{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:30px;
+
+margin-top:20px;
+
+}
+
+.ticket-seats h4{
+
+margin-bottom:8px;
+
+font-size:1rem;
+
+}
+
+.ticket-message{
+
+margin-top:25px;
+
+line-height:1.8;
+
+text-align:center;
+
+font-size:.95rem;
+
+}
+
+#endingBtn{
+
+margin-top:30px;
+
+}
+
+/* ========================= */
+/* END SCREEN */
+/* ========================= */
+
+.ending{
+
+text-align:center;
+
+animation:fadeUp .8s ease;
+
+}
+
+.ending h2{
+
+font-size:1.5rem;
+
+margin-bottom:18px;
+
+opacity:.8;
+
+}
+
+.ending h1{
+
+font-family:"Cormorant Garamond",serif;
+
+font-size:3rem;
+
+margin-bottom:30px;
+
+}
+
+.credits{
+
+opacity:.55;
+
+font-size:.85rem;
+
+margin-top:25px;
+
+font-style:italic;
+
+}
+/* ========================================= */
+/* MOVIE NIGHT v3 */
+/* PART 3 */
+/* ========================================= */
+
+/* ========================= */
+/* POPUP MESSAGE */
+/* ========================= */
+
+#popupMessage{
+
+position:fixed;
+
+top:30px;
+
+left:50%;
+
+transform:translateX(-50%) translateY(-30px);
+
+padding:14px 24px;
+
+background:rgba(0,0,0,.8);
+
+color:white;
+
+border-radius:999px;
+
+font-size:.95rem;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:.35s;
+
+z-index:999;
+
+}
+
+#popupMessage.show{
+
+opacity:1;
+
+transform:translateX(-50%) translateY(0);
+
+}
+
+/* ========================= */
+/* BANANA CONFETTI */
+/* ========================= */
+
+#bananaContainer{
+
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+z-index:9999;
+
+}
+
+.banana{
+
+position:fixed;
+top:-100px;
+pointer-events:none;
+animation-name:bananaFall;
+animation-timing-function:linear;
+animation-fill-mode:forwards;
+will-change: transform;
+user-select: none;
+}
+
+@keyframes bananaFall{
+
+0%{
+
+transform:translateY(-120px) rotate(0deg);
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(120vh) rotate(1080deg);
+opacity:0;
+
+}
+
+}
+
+/* ========================= */
+/* BUTTON EFFECTS */
+/* ========================= */
+
+button:active{
+
+transform:scale(.96);
+
+}
+
+.movie-card,
+.timeBtn,
+.snackBtn{
+
+transition:
+transform .25s,
+background .25s,
+border-color .25s,
+box-shadow .25s;
+
+}
+
+.movie-card:hover,
+.timeBtn:hover,
+.snackBtn:hover{
+
+box-shadow:0 12px 25px rgba(0,0,0,.25);
+
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(18px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+@keyframes ticketPop{
+
+from{
+
+opacity:0;
+
+transform:scale(.92);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1);
+
+}
+
+}
+
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width:700px){
+
+.card{
+
+padding:30px 22px;
+
+}
+
+.card h1{
+
+font-size:2.4rem;
+
+}
+
+.question{
+
+font-size:1.2rem;
+
+}
+
+.movie-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.time-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.snack-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.ticket{
+
+padding:25px;
+
+}
+
+.ticket-header h2{
+
+font-size:1.8rem;
+
+}
+
+.ticket-seats{
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+button{
+
+font-size:.95rem;
+
+padding:15px;
+
+}
+
+}
+
+/* ========================= */
+/* LARGE SCREENS */
+/* ========================= */
+
+@media (min-width:1000px){
+
+.card{
+
+max-width:700px;
+
+}
+
+.ticket{
+
+max-width:560px;
+
+}
+
+}
+
+/* ========================= */
+/* SCROLLBAR */
+/* ========================= */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#300811;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#7b1026;
+
+border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#9b1632;
+
+}

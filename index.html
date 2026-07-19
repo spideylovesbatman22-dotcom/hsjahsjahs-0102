@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ewan ko 👹</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<!-- ========================= -->
+<!-- LOADING SCREEN -->
+<!-- ========================= -->
+
+<section id="loading" class="page active">
+
+    <div class="loading-card">
+
+        <div class="popcorn">
+
+            🍿
+
+        </div>
+
+        <h1 id="loading-title">
+
+            Looking for the perfect movie...
+
+        </h1>
+
+        <div class="progress-container">
+
+            <div id="loading-bar"></div>
+
+        </div>
+
+        <p class="loading-small">
+
+            Please wait...
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- INTRO -->
+<!-- ========================= -->
+
+<section id="intro" class="page">
+
+<div class="card">
+
+<p class="eyebrow">
+
+MOVIE NIGHT
+
+</p>
+
+<h1>
+
+Hi, Calix.
+
+</h1>
+
+<p class="intro">
+
+I've been wanting to ask you something.
+
+<br><br>
+
+A message didn't feel memorable enough,
+
+so I made you this instead.
+
+</p>
+
+<p class="question">
+
+Would you let me take you
+
+on a cinema date?
+
+🍿
+
+</p>
+
+<div class="button-group">
+
+<button id="yesBtn">
+
+🎟️ Book the tickets
+
+</button>
+
+<button id="noBtn">
+
+Maybe not
+
+</button>
+
+</div>
+
+<p class="runtime">
+
+Estimated running time:
+2 minutes.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- BOOKING -->
+<!-- ========================= -->
+
+<section id="booking" class="page">
+
+<div class="loading-card">
+
+<h1>
+
+🎬
+
+</h1>
+
+<h2>
+
+Planning our movie night...
+
+</h2>
+
+<div class="progress-container">
+
+<div id="booking-bar"></div>
+
+</div>
+
+<p>
+
+Finding the best seats...
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- MOVIE SELECTION -->
+<!-- ========================= -->
+
+<section id="moviePage" class="page">
+
+<div class="card">
+
+<h1>
+
+Choose a movie
+
+</h1>
+
+<p class="subtitle">
+
+Which one should we watch?
+
+</p>
+
+<div class="movie-grid">
+
+<div class="movie-card selected">
+
+<div class="movie-icon">
+
+🍌
+
+</div>
+
+<h3>
+
+Minions
+
+</h3>
+
+<p class="recommend">
+
+⭐ Recommended
+
+</p>
+
+</div>
+
+<div class="movie-card">
+
+<div class="movie-icon">
+
+🧸
+
+</div>
+
+<h3>
+
+Toy Story
+
+</h3>
+
+</div>
+
+<div class="movie-card">
+
+<div class="movie-icon">
+
+🌊
+
+</div>
+
+<h3>
+
+Moana
+
+</h3>
+
+</div>
+
+<div class="movie-card">
+
+<div class="movie-icon">
+
+💀
+
+</div>
+
+<h3>
+
+Evil Dead Burn
+
+</h3>
+
+<p class="warning">
+
+please no.
+
+</p>
+
+</div>
+
+</div>
+
+<button class="nextBtn">
+
+Continue
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- DATE -->
+<!-- ========================= -->
+
+<section id="datePage" class="page">
+
+<div class="card">
+
+<h1>
+
+When are you free?
+
+</h1>
+
+<p class="subtitle">
+
+Pick a day that works for you.
+
+</p>
+
+<input
+type="date"
+id="datePicker">
+
+<button class="nextBtn">
+
+Continue
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- TIME -->
+<!-- ========================= -->
+
+<section id="timePage" class="page">
+
+<div class="card">
+
+<h1>
+
+Choose a showtime
+
+</h1>
+
+<p class="subtitle">
+
+When should our movie begin?
+
+</p>
+
+<div class="time-grid">
+
+<button class="timeBtn selected">
+
+12:40 PM
+
+</button>
+
+<button class="timeBtn">
+
+3:20 PM
+
+</button>
+
+<button class="timeBtn">
+
+5:50 PM
+
+</button>
+
+<button class="timeBtn">
+
+8:30 PM
+
+</button>
+
+</div>
+
+<button class="nextBtn">
+
+Continue
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SNACKS -->
+<!-- ========================= -->
+
+<section id="snackPage" class="page">
+
+<div class="card">
+
+<h1>
+
+Cinema snacks
+
+</h1>
+
+<p class="subtitle">
+
+Choose everything you'd happily share...
+
+or not.
+
+</p>
+
+<div class="snack-grid">
+
+<button class="snackBtn">
+
+🍿 Popcorn
+
+</button>
+
+<button class="snackBtn">
+
+🥤 Drinks
+
+</button>
+
+<button class="snackBtn">
+
+🍟 Fries
+
+</button>
+
+<button class="snackBtn">
+
+🍫 Chocolate
+
+</button>
+
+<button class="snackBtn">
+
+🍬 Candy
+
+</button>
+
+<button class="snackBtn">
+
+🧀 Nachos
+
+</button>
+
+</div>
+
+<button id="ticketBtn">
+
+Print our ticket
+
+</button>
+
+</div>
+
+</section>
+<!-- ========================= -->
+<!-- PRINTING -->
+<!-- ========================= -->
+
+<section id="printingPage" class="page">
+
+<div class="loading-card">
+
+<h1>
+
+🎟️
+
+</h1>
+
+<h2>
+
+Printing your ticket...
+
+</h2>
+
+<div class="progress-container">
+
+<div id="ticketPrintBar"></div>
+
+</div>
+
+<p>
+
+Almost ready...
+
+</p>
+
+</div>
+
+</section>
+<!-- ========================= -->
+<!-- TICKET -->
+<!-- ========================= -->
+
+<section id="ticketPage" class="page">
+
+<div class="ticket">
+
+<div class="ticket-header">
+
+<h2>
+
+🎟️ MOVIE NIGHT
+
+</h2>
+
+<p>
+
+ADMIT TWO
+
+</p>
+
+</div>
+
+<div class="ticket-divider"></div>
+
+<div class="ticket-info">
+
+<p>
+
+🎬 Movie
+
+<span id="ticketMovie">
+
+Minions
+
+</span>
+
+</p>
+
+<p>
+
+📅 Date
+
+<span id="ticketDate">
+
+Not Selected 
+
+</span>
+
+</p>
+
+<p>
+
+🕖
+
+<span id="ticketTime">
+
+12:40 PM
+
+</span>
+
+</p>
+
+<p>
+
+🍿
+
+<span id="ticketSnack">
+
+Popcorn
+
+</span>
+
+</p>
+
+</div>
+
+<div class="ticket-divider"></div>
+
+<div class="ticket-seats">
+
+<div>
+
+<h4>
+
+Seat A
+
+</h4>
+
+<p>
+
+Calix
+
+</p>
+
+</div>
+
+<div>
+
+<h4>
+
+Seat B
+
+</h4>
+
+<p>
+
+Reserved for
+
+someone hoping
+
+you'd say yes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="ticket-divider"></div>
+
+<div class="ticket-message">
+
+<p>
+
+Thanks for saying yes.
+
+</p>
+
+<p>
+
+I could've asked you through a message,
+
+but I wanted to ask
+
+in a way that felt
+
+a little more memorable.
+
+</p>
+
+<p>
+
+See you at the cinema.
+
+🍿
+
+</p>
+
+</div>
+
+<button id="endingBtn">
+
+See you soon
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- ENDING -->
+<!-- ========================= -->
+
+<section id="endingPage" class="page">
+
+<div class="ending">
+
+<h2>
+
+Now all that's left...
+
+</h2>
+
+<h1>
+
+is to buy the tickets.
+
+🎟️
+
+</h1>
+
+<p class="credits">
+
+Thanks for staying
+
+until the end of the credits.
+
+</p>
+
+</div>
+
+</section>
+
+<div id="bananaContainer"></div>
+
+<div id="popupMessage"></div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
